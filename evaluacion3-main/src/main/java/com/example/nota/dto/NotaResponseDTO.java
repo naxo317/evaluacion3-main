@@ -12,4 +12,6 @@ public class NotaResponseDTO {
     private Long id;
     private String titulo;
     private String contenido;
+    private Long usuarioId;
+
 }

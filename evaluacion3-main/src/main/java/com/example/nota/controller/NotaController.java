@@ -2,6 +2,7 @@ package com.example.nota.controller;
 
 import com.example.nota.dto.NotaRequestDTO;
 import com.example.nota.model.Nota;
+import com.example.nota.model.Usuario;
 import com.example.nota.service.NotaService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -33,9 +34,15 @@ public class NotaController {
     @ResponseStatus(HttpStatus.CREATED)
     public Nota crearNota(@Valid @RequestBody NotaRequestDTO dto) {
 
+
         Nota nota = new Nota();
         nota.setTitulo(dto.getTitulo());
         nota.setContenido(dto.getContenido());
+
+        Usuario usuario = new Usuario();
+        usuario.setId(dto.getUsuarioId());
+
+        nota.setUsuario(usuario);
 
         return notaService.guardar(nota);
     }

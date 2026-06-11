@@ -1,20 +1,22 @@
 package com.example.nota.service;
 
 import com.example.nota.model.Nota;
+import com.example.nota.model.Usuario;
 import com.example.nota.repository.NotaRepository;
 
+import com.example.nota.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class NotaService {
-    //intento de DTO
-    private Long usuarioId;
+    private final UsuarioRepository usuarioRepository;
     private final NotaRepository notaRepository;
 
-    public NotaService(NotaRepository notaRepository) {
+    public NotaService(NotaRepository notaRepository, UsuarioRepository usuarioRepository) {
         this.notaRepository = notaRepository;
+        this.usuarioRepository = usuarioRepository;
     }
 
     // LISTAR
@@ -29,6 +31,16 @@ public class NotaService {
 
     // GUARDAR
     public Nota guardar(Nota nota) {
+
+        if (nota.getUsuario() == null || nota.getUsuario().getId() == null) {
+            throw new RuntimeException("Debe indicar un usuario");
+        }
+
+        Usuario usuario = usuarioRepository.findById(nota.getUsuario().getId())
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        nota.setUsuario(usuario);
+
         return notaRepository.save(nota);
     }
 

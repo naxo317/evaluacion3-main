@@ -16,6 +16,8 @@ public class NotaRequestDTO {
     @Size(max = 255, message = "El contenido no puede superar los 255 caracteres")
     private String contenido;
 
+    private Long usuarioId;
+
     public String getTitulo() {
         return titulo;
     }
@@ -32,5 +34,11 @@ public class NotaRequestDTO {
         this.contenido = contenido;
     }
 
-    public Long usuarioID;
+    public Long getUsuarioId() {
+        return usuarioId;
+    }
+
+    public void setUsuarioId(Long usuarioId) {
+        this.usuarioId = usuarioId;
+    }
 }

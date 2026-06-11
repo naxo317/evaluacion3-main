@@ -2,6 +2,7 @@ package com.example.nota.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import com.example.nota.model.Usuario;
 
 @Entity
 @Table(name = "notas")
