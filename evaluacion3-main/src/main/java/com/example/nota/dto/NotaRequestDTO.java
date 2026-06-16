@@ -1,5 +1,6 @@
 package com.example.nota.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 
 
@@ -10,10 +11,18 @@ public class NotaRequestDTO {
 
     @NotBlank(message = "El título es obligatorio")
     @Size(max = 100, message = "El título no puede superar los 100 caracteres")
+    @Schema(
+            description = "Título de la nota",
+            example = "Recordatorio"
+    )
     private String titulo;
 
     @NotBlank(message = "El contenido es obligatorio")
     @Size(max = 255, message = "El contenido no puede superar los 255 caracteres")
+    @Schema(
+            description = "Contenido de la nota",
+            example = "Comprar pan"
+    )
     private String contenido;
 
     private Long usuarioId;
